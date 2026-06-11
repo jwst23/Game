@@ -17,6 +17,31 @@
     --color-7: #6366f1; /* Indigo */
 }
 
+/* Emerald Theme */
+body.theme-emerald {
+    --bg-color: #064e3b;
+    --grid-bg: #065f46;
+    --accent-color: #34d399;
+}
+
+/* Sunset Theme */
+body.theme-sunset {
+    --bg-color: #451a03;
+    --grid-bg: #78350f;
+    --accent-color: #fb923c;
+}
+
+/* Purple Theme */
+body.theme-purple {
+    --bg-color: #2e1065;
+    --grid-bg: #4c1d95;
+    --accent-color: #c084fc;
+}
+
+body {
+    transition: background-color 1s ease, background 1s ease;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -318,7 +343,11 @@ footer {
     100% { transform: translate(-50%, -70%) scale(0.8); opacity: 0; }
 }
 
-/* Animations */
+.combo-feedback.full-clear {
+    color: #fbbf24;
+    text-shadow: 0 0 30px rgba(251, 191, 36, 0.8);
+    font-size: 40px;
+}
 @keyframes clearLine {
     0% { transform: scale(1); opacity: 1; filter: brightness(2); }
     100% { transform: scale(0); opacity: 0; }

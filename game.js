@@ -12,6 +12,8 @@ class BlockBlast {
         this.bestScore = parseInt(localStorage.getItem('glowblock-best')) || 0;
         this.candidates = [];
         this.combo = 0;
+        this.themes = ['', 'theme-emerald', 'theme-sunset', 'theme-purple'];
+        this.currentThemeIndex = 0;
         this.isDragging = false;
         this.draggedElement = null;
         this.draggedShape = null;
@@ -464,6 +466,29 @@ class BlockBlast {
         this.score += totalLines * 100 * this.combo;
         
         this.showComboFeedback(totalLines, this.combo);
+        
+        // Check for full clear
+        if (this.grid.every(row => row.every(cell => cell === 0))) {
+            this.nextTheme();
+            this.score += 1000; // Bonus for full clear
+            this.showFullClearFeedback();
+        }
+    }
+
+    nextTheme() {
+        document.body.classList.remove(...this.themes.filter(t => t !== ''));
+        this.currentThemeIndex = (this.currentThemeIndex + 1) % this.themes.length;
+        if (this.themes[this.currentThemeIndex]) {
+            document.body.classList.add(this.themes[this.currentThemeIndex]);
+        }
+    }
+
+    showFullClearFeedback() {
+        const feedback = document.createElement('div');
+        feedback.className = 'combo-feedback full-clear';
+        feedback.innerHTML = `<span>PERFECT!!</span><br>FULL CLEAR +1000`;
+        document.body.appendChild(feedback);
+        setTimeout(() => feedback.remove(), 1500);
     }
 
     showComboFeedback(lines, combo) {
